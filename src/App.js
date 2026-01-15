@@ -12,13 +12,13 @@ function App() {
 
   const fetchHistory = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:8000/history");
+      const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/history`);
       const data = await res.json();
       setChatHistory(data.messages);
     } catch (err) {
       console.error("Failed to fetch chat history:", err);
     }
-  };
+  };  
 
   const sendMessage = async () => {
     if (!message.trim()) return;
